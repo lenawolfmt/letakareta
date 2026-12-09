@@ -150,6 +150,14 @@
       .frame:nth-child(n) { grid-column: span 1; aspect-ratio: 4 / 5; }
       .about { grid-template-columns: 1fr; }
     }
+    .gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery .frame:nth-child(n) {
+  grid-column: span 1;
+  aspect-ratio: 3 / 2;
+}
   </style>
 </head>
 <body>
