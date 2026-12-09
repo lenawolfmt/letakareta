@@ -1,1 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Имя Фамилия — фотограф</title>
+  <meta name="description" content="Портфолио фотографа, информация о съёмках и контакты.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: min(1160px, calc(100% - 32px));
+      margin: auto;
+      background: #f5f1e8;
+      color: #272720;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    header, nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    header, footer { padding: 20px 0; }
+    header { border-bottom: 1px solid #cbc3b6; }
+    footer { border-top: 1px solid #cbc3b6; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid #93452e; outline-offset: 4px; }
+    .hero { padding: clamp(56px, 10vw, 128px) 0 64px; }
+    h1, h2 {
+      margin: 0;
+      font: 400 clamp(42px, 8vw, 104px)/1 Georgia, serif;
+      letter-spacing: -.04em;
+    }
+    h2 { font-size: clamp(32px, 5vw, 60px); margin-bottom: 24px; }
+    p { max-width: 52ch; color: #555248; }
+    .cta {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #272720;
+      color: #fff;
+      text-decoration: none;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+    figure {
+      position: relative;
+      display: grid;
+      place-items: center;
+      grid-column: span 2;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+      background: #e4d9ca;
+      color: #51483d;
+    }
+    figure:nth-child(5n+1), figure:nth-child(5n+2) {
+      grid-column: span 3;
+      aspect-ratio: 3 / 2;
+    }
+    figure:nth-child(3n+2) { background: #d8d9cc; }
+    figure:nth-child(3n) { background: #e4d3cd; }
+    figure a { position: absolute; inset: 0; }
+    figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 64px 0;
+    }
+    @media (max-width: 640px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      figure:nth-child(n) { grid-column: span 1; aspect-ratio: 4 / 5; }
+      .details { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Имя Фамилия</strong>
+    <nav aria-label="Навигация по сайту">
+      <a href="#work">Работы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero">
+      <h1>Имя Фамилия</h1>
+      <p>Фотограф. Снимаю людей, детали и моменты, к которым хочется возвращаться.</p>
+      <a class="cta" href="#work">Смотреть работы ↓</a>
+    </section>
+
+    <section id="work">
+      <h2>Портфолио</h2>
+      <!-- Фотографии берутся из папки photos рядом с index.html. -->
+      <div class="gallery">
+        <figure data-photo="photo-01.jpg" data-alt="Фотография 1">Место для фото 1</figure>
+        <figure data-photo="photo-02.jpg" data-alt="Фотография 2">Место для фото 2</figure>
+        <figure data-photo="photo-03.jpg" data-alt="Фотография 3">Место для фото 3</figure>
+        <figure data-photo="photo-04.jpg" data-alt="Фотография 4">Место для фото 4</figure>
+        <figure data-photo="photo-05.jpg" data-alt="Фотография 5">Место для фото 5</figure>
+        <figure data-photo="photo-06.jpg" data-alt="Фотография 6">Место для фото 6</figure>
+        <figure data-photo="photo-07.jpg" data-alt="Фотография 7">Место для фото 7</figure>
+        <figure data-photo="photo-08.jpg" data-alt="Фотография 8">Место для фото 8</figure>
+        <figure data-photo="photo-09.jpg" data-alt="Фотография 9">Место для фото 9</figure>
+        <figure data-photo="photo-10.jpg" data-alt="Фотография 10">Место для фото 10</figure>
+      </div>
+    </section>
+
+    <div class="details">
+      <section id="about">
+        <h2>Обо мне</h2>
+        <p>Привет! Я [имя], фотограф из [город]. Перед съёмкой мы обсуждаем идею,
+          выбираем место и подбираем подходящий формат.</p>
+      </section>
+      <section id="contact">
+        <h2>Контакты</h2>
+        <p>Хотите обсудить съёмку? Расскажите о своей идее, городе и удобных датах.</p>
+        <p>[Электронная почта или ссылка на мессенджер]</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>© Имя Фамилия</footer>
+  <script>
+    document.querySelectorAll('figure[data-photo]').forEach(frame => {
+      const photo = new Image();
+      photo.alt = frame.dataset.alt;
+      photo.addEventListener('load', () => {
+        const link = document.createElement('a');
+        link.href = photo.src;
+        link.setAttribute('aria-label', `Открыть в полном размере: ${photo.alt}`);
+        link.append(photo);
+        frame.replaceChildren(link);
+      }, { once: true });
+      photo.src = `photos/${frame.dataset.photo}`;
+    });
+  </script>
+</body>
+</html>
