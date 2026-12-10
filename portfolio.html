@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио Елены Вольф: семейные, детские, школьные съёмки и съёмки в детских садах.">
+  <title>Портфолио — Елена Вольф</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="index.html">Елена Вольф <span>elenawolf_mt</span></a>
+    <nav aria-label="Основное меню">
+      <a href="portfolio.html" aria-current="page">Портфолио</a>
+      <a href="prices.html">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main class="shell page">
+    <h1>Портфолио</h1>
+    <nav class="category-nav" aria-label="Разделы портфолио">
+      <a href="#family">Семьи</a>
+      <a href="#children">Дети</a>
+      <a href="#schools">Школы и сады</a>
+    </nav>
+
+    <section class="section" id="family">
+      <h2>Семьи</h2>
+      <div class="gallery" data-gallery="family"><p>Серия пополняется.</p></div>
+    </section>
+
+    <section class="section" id="children">
+      <h2>Дети</h2>
+      <div class="gallery" data-gallery="children"><p>Серия пополняется.</p></div>
+    </section>
+
+    <section class="section" id="schools">
+      <h2>Школы и сады</h2>
+      <div class="gallery" data-gallery="schools"><p>Серия пополняется.</p></div>
+    </section>
+  </main>
+
+  <footer class="shell footer" id="contacts">
+    <div>
+      <h2>Контакты</h2>
+      <p><a href="tel:+79246744783">+7 (924) 674‑47‑83</a></p>
+      <p>Калининград и область</p>
+    </div>
+    <div><p>© Елена Вольф</p><a href="terms.html">Условия съёмки и сведения об исполнителе</a></div>
+  </footer>
+
+  <dialog id="viewer" aria-label="Просмотр фотографии">
+    <button class="close" type="button" aria-label="Закрыть фотографию" autofocus>×</button>
+    <img alt="">
+    <p class="viewer-status" role="status" hidden>Не удалось загрузить фотографию.</p>
+  </dialog>
+</body>
+</html>
